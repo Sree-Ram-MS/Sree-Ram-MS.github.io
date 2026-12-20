@@ -1,158 +1,1493 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#010409">
-  <meta name="description" content="Sree Ram MS — Odoo developer, Linux desktop tinkerer, and software maker.">
-  <link rel="canonical" href="https://sree-ram-ms.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Sree Ram MS — developer profile">
-  <meta property="og:description" content="Sree Ram MS — Odoo developer, Linux desktop tinkerer, and software maker.">
-  <meta property="og:url" content="https://sree-ram-ms.github.io/">
-  <meta property="og:image" content="https://sree-ram-ms.github.io/og.png">
-  <meta property="og:image:alt" content="Sree Ram MS developer profile page">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sree Ram MS — developer profile">
-  <meta name="twitter:description" content="Sree Ram MS — Odoo developer, Linux desktop tinkerer, and software maker.">
-  <meta name="twitter:image" content="https://sree-ram-ms.github.io/og.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Sree Ram MS", "jobTitle": "Odoo developer", "url": "https://sree-ram-ms.github.io/", "sameAs": ["https://github.com/Sree-Ram-MS"]}</script>
-  <title>Sree Ram MS — developer profile</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="interactions.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<script>
+/* Light mode is the default on every load, whatever the device theme is.
+   Dark is opt-in via the toggle in the top bar. Setting it before first
+   paint means the page never flashes dark and then flips to light. */
+document.documentElement.setAttribute("data-theme","light");
+</script>
+<link rel="icon" href="data:,">
+<title>Sree Ram MS — Portfolio Preview</title>
+<style>
+:root{
+  --bg:#ffffff; --bg-subtle:#f6f8fa; --bg-inset:#eff1f3;
+  --border:#d0d7de; --border-muted:#d8dee4;
+  --fg:#1f2328; --fg-muted:#59636e; --fg-faint:#656d76;
+  --header-bg:#f6f8fa; --header-fg:#1f2328; --header-muted:#59636e;
+  --header-border:#d0d7de; --header-hover:rgba(31,35,40,.07);
+  --link:#0969da; --accent:#fd8c73; --green:#1a7f37; --green-bg:#dafbe1;
+  --btn-bg:#f6f8fa; --btn-hover:#eff1f3;
+  --pill-bg:#ddf4ff; --pill-fg:#0969da;
+  --shadow:0 1px 0 rgba(31,35,40,.04);
+  --shadow-hover:0 8px 24px rgba(140,149,159,.22);
+  --code-bg:#f6f8fa;
+  --surface:var(--bg); --surface-subtle:var(--bg-subtle); --text:var(--fg);
+  --text-muted:var(--fg-muted); --accent-strong:#1a7f37; --accent-on:#ffffff;
+  --focus:#0969da; --success:#2ea043;
+}
+html[data-theme="dark"]{
+  --bg:#0d1117; --bg-subtle:#151b23; --bg-inset:#010409;
+  --border:#3d444d; --border-muted:#2f3742;
+  --fg:#f0f6fc; --fg-muted:#9198a1; --fg-faint:#848d97;
+  --link:#4493f8; --accent:#f78166; --green:#3fb950; --green-bg:rgba(46,160,67,.18);
+  --btn-bg:#212830; --btn-hover:#262c36;
+  --pill-bg:rgba(56,139,253,.15); --pill-fg:#4493f8;
+  --header-bg:#010409; --header-fg:#f0f6fc; --header-muted:#9198a1;
+  --header-border:#3d444d; --header-hover:rgba(177,186,196,.14);
+  --shadow:0 1px 0 rgba(1,4,9,.4);
+  --shadow-hover:0 8px 24px rgba(1,4,9,.55);
+  --code-bg:#151b23;
+  --surface:var(--bg); --surface-subtle:var(--bg-subtle); --text:var(--fg);
+  --text-muted:var(--fg-muted); --accent-strong:#238636; --accent-on:#ffffff;
+  --focus:#4493f8; --success:#3fb950;
+}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:none;min-height:44px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:100;background:var(--bg);color:var(--link);
+  border:1px solid var(--border);border-radius:6px;padding:10px 16px;font-weight:600;transition:top .2s}
+.skip-link:focus{top:12px;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+
+/* ---------- Top bar (GitHub black header) ---------- */
+.topbar{
+  background:var(--header-bg);color:var(--header-fg);display:flex;align-items:center;gap:14px;
+  padding:10px 20px;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--header-border);
+}
+.topbar .mark{
+  width:34px;height:34px;border:1px solid var(--header-border);border-radius:50%;flex:none;
+  display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--header-fg);background:var(--bg);
+}
+.topbar .repo-name{font-weight:600;font-size:15px;white-space:nowrap}
+.topbar .jump{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--header-border);border-radius:6px;
+  padding:0 12px;height:44px;min-width:230px;color:var(--header-muted);font-size:13px;background:var(--bg);text-align:left;
+}
+.topbar .jump:hover{border-color:var(--fg-faint);color:var(--header-fg)}
+.topbar .jump kbd{
+  margin-left:auto;border:1px solid var(--header-border);border-radius:4px;padding:0 5px;
+  font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--header-muted);
+}
+.topbar nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.topbar nav button{color:var(--header-fg);font-size:14px;font-weight:500;padding:10px 12px;border-radius:6px;min-height:44px}
+.topbar nav button:hover{background:var(--header-hover)}
+.theme-btn{
+  height:44px;min-width:44px;padding:0 13px;border:1px solid var(--header-border);border-radius:999px;
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--header-fg);font-size:13.5px;font-weight:600;flex:none;background:var(--bg);
+}
+.theme-btn svg{flex:none}
+.theme-btn:hover{background:var(--header-hover)}
+.topbar .avatar-sm{
+  width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#2ea043,#0969da);color:#fff;font-size:11px;font-weight:700;
+  border:1px solid var(--header-border);
+}
+
+/* ---------- Tab bar ---------- */
+.tabbar{
+  border-bottom:1px solid var(--border-muted);background:var(--bg);
+  position:sticky;top:54px;z-index:40;
+}
+.tabbar-inner{
+  max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;
+}
+.tabbar .spacer{flex:1}
+.tab{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 16px 11px;font-size:14px;min-height:48px;
+  color:var(--fg);border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:6px 6px 0 0;
+}
+.tab svg{color:var(--fg-muted);flex:none}
+.tab:hover{background:var(--bg-subtle)}
+.tab[aria-selected="true"]{font-weight:600;border-bottom-color:var(--accent)}
+.tab .count{
+  background:var(--bg-inset);border:1px solid var(--border-muted);color:var(--fg-muted);
+  border-radius:999px;font-size:11px;font-weight:600;padding:0 7px;line-height:18px;
+}
+.open-gh{font-size:13px;color:var(--fg-muted);padding:10px 8px;display:inline-flex;align-items:center;min-height:48px}
+.open-gh:hover{color:var(--link)}
+
+/* ---------- Layout ---------- */
+.layout{
+  max-width:1280px;margin:0 auto;padding:28px 24px 56px;
+  display:grid;grid-template-columns:296px minmax(0,1fr);gap:36px;align-items:start;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:sticky;top:118px}
+.avatar-wrap{position:relative;width:100%;max-width:296px}
+.avatar{
+  width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:
+    radial-gradient(circle at 30% 25%,rgba(255,255,255,.28),transparent 55%),
+    linear-gradient(140deg,#1a7f37 0%,#0969da 58%,#8250df 115%);
+  color:#fff;font-size:76px;font-weight:700;letter-spacing:.02em;
+  border:1px solid var(--border-muted);
+}
+.status-dot{
+  position:absolute;right:6%;bottom:9%;width:38px;height:38px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--border);display:grid;place-items:center;
+}
+.status-dot::after{content:"";width:16px;height:16px;border-radius:50%;background:#2ea043;box-shadow:0 0 0 3px var(--green-bg)}
+.sidebar h1{font-size:26px;line-height:1.25;margin:18px 0 0;font-weight:600}
+.sidebar .username{font-size:20px;color:var(--fg-muted);font-weight:300;line-height:1.3}
+.sidebar .bio{margin:14px 0 0;font-size:15px}
+.status-line{
+  margin-top:14px;display:flex;gap:9px;align-items:flex-start;font-size:13.5px;
+  border:1px solid var(--border-muted);border-radius:8px;padding:10px 12px;background:var(--bg-subtle);
+}
+.status-line .dot{width:10px;height:10px;border-radius:50%;background:#2ea043;flex:none;margin-top:5px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:var(--btn-bg);border:1px solid var(--border);border-radius:6px;
+  padding:10px 16px;font-size:14px;font-weight:600;color:var(--fg);min-height:44px;margin-top:16px;
+}
+.btn:hover{background:var(--btn-hover);text-decoration:none}
+.btn:active,.view-all-btn:active,.filter-btn:active{transform:translateY(1px)}
+.meta{list-style:none;margin:18px 0 0;padding:0;font-size:14px;color:var(--fg)}
+.meta li{display:flex;gap:9px;align-items:center;padding:4px 0}
+.meta svg{color:var(--fg-muted);flex:none}
+.meta .muted{color:var(--fg-muted)}
+.sidebar hr{border:none;border-top:1px solid var(--border-muted);margin:20px 0}
+.sidebar .side-label{font-size:13px;color:var(--fg-muted);margin:0 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  font-size:12px;font-weight:500;color:var(--pill-fg);background:var(--pill-bg);
+  border-radius:999px;padding:2px 10px;line-height:20px;white-space:nowrap;
+}
+.pill.gray{color:var(--fg-muted);background:var(--bg-subtle);border:1px solid var(--border-muted)}
+.side-links{list-style:none;margin:16px 0 0;padding:0;font-size:14px}
+.side-links li{display:flex;gap:9px;align-items:center}
+.side-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;word-break:break-all}
+.side-links svg{color:var(--fg-muted);flex:none}
+
+/* ---------- Panels ---------- */
+.panel{display:none}
+.panel.active{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .panel.active{animation:none}
+  .lang-bar i,.meter-fill{animation:none}
+  .role-line .cursor{animation:none}
+  .proj:hover,.build-card:hover,.skill-card:hover,.social-card:hover,.reach-card:hover{transform:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+.card{
+  border:1px solid var(--border);border-radius:8px;background:var(--bg);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.card-head{
+  display:flex;align-items:center;gap:8px;background:var(--bg-subtle);
+  border-bottom:1px solid var(--border-muted);padding:9px 16px;font-size:13px;color:var(--fg-muted);
+}
+.card-head .dots{margin-left:auto;letter-spacing:2px}
+.card-body{padding:28px 32px 32px}
+.eyebrow{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;
+  letter-spacing:.14em;color:var(--fg-muted);display:flex;align-items:center;gap:8px;margin:0;
+}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ea043;flex:none}
+.hero-title{font-size:clamp(34px,4.6vw,46px);line-height:1.12;margin:14px 0 6px;font-weight:700;letter-spacing:-.01em}
+.role-line{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:var(--green);
+  margin:0 0 18px;min-height:24px;
+}
+.role-line .cursor{display:inline-block;width:8px;height:16px;background:var(--fg-muted);vertical-align:-2px;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-size:17.5px;line-height:1.6;margin:0 0 14px}
+.body-text{color:var(--fg);margin:0 0 14px;font-size:15.5px}
+.body-text .muted{color:var(--fg-muted)}
+.hero-cta{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 4px}
+.cta-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent-strong);color:var(--accent-on);
+  border:1px solid rgba(31,35,40,.15);border-radius:6px;padding:10px 20px;font-size:15px;font-weight:600;min-height:44px}
+.cta-primary:hover{text-decoration:none;filter:brightness(1.07)}
+.cta-secondary{display:inline-flex;align-items:center;gap:8px;background:var(--btn-bg);color:var(--fg);
+  border:1px solid var(--border);border-radius:6px;padding:10px 20px;font-size:15px;font-weight:600;min-height:44px}
+.cta-secondary:hover{background:var(--btn-hover);text-decoration:none}
+.divider{border:none;border-top:1px solid var(--border-muted);margin:22px 0}
+
+/* Stats strip */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:24px 0 4px;
+  border:1px solid var(--border-muted);border-radius:8px;overflow:hidden;background:var(--bg-subtle);
+}
+.stat{padding:16px 18px;border-right:1px solid var(--border-muted)}
+.stat:last-child{border-right:none}
+.stat .num{font-size:28px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.stat .num .plus{color:var(--green)}
+.stat .lbl{font-size:12.5px;color:var(--fg-muted);margin-top:3px;line-height:1.4}
+.stat .stack{font-size:17px;font-weight:700;padding-top:6px}
+.stat .stack span{color:var(--fg-faint);font-weight:400}
+
+/* What I like to build */
+.section-title{font-size:21px;font-weight:600;margin:30px 0 4px;display:flex;align-items:baseline;gap:10px}
+.section-title .hash{color:var(--fg-faint);font-family:ui-monospace,Menlo,monospace;font-size:15px;font-weight:400}
+.section-sub{color:var(--fg-muted);font-size:14px;margin:0 0 16px}
+.build-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.build-card{
+  border:1px solid var(--border-muted);border-radius:8px;padding:18px;
+  display:flex;gap:14px;background:var(--bg);transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.build-card:hover{border-color:var(--link);transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.build-icon{
+  width:38px;height:38px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:17px;
+}
+.bi-blue{background:#ddf4ff;color:#0969da}.bi-green{background:#dafbe1;color:#1a7f37}
+.bi-purple{background:#fbefff;color:#8250df}.bi-orange{background:#fff1e5;color:#bc4c00}
+html[data-theme="dark"] .bi-blue{background:rgba(56,139,253,.16);color:#4493f8}
+html[data-theme="dark"] .bi-green{background:rgba(46,160,67,.16);color:#3fb950}
+html[data-theme="dark"] .bi-purple{background:rgba(163,113,247,.16);color:#bc8cff}
+html[data-theme="dark"] .bi-orange{background:rgba(219,109,40,.16);color:#f0883e}
+.build-card h3{margin:1px 0 4px;font-size:15.5px;font-weight:600}
+.build-card p{margin:0;font-size:13.5px;color:var(--fg-muted);line-height:1.5}
+
+/* ---------- Project cards ---------- */
+.pinned-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px;flex-wrap:wrap}
+.pinned-head h2{font-size:21px;font-weight:600;margin:0}
+.pinned-head .pin-note{font-size:13px;color:var(--fg-muted)}
+.pinned-head a{margin-left:auto;font-size:14px;display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proj{
+  border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.proj:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.proj-visual{aspect-ratio:16/9;position:relative;overflow:hidden;border-bottom:1px solid var(--border-muted);flex:none;background:var(--bg-subtle)}
+.proj-visual img.shot{width:100%;height:100%;object-fit:cover;display:block}
+.shot-badge{
+  position:absolute;left:10px;bottom:10px;z-index:2;font-size:10.5px;font-weight:600;
+  color:var(--fg-muted);background:var(--bg);border:1px solid var(--border);
+  border-radius:999px;padding:2px 9px;line-height:18px;
+}
+.proj-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.proj-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.proj-top .repo-ico{color:var(--fg-muted);flex:none}
+.proj-name{font-size:16.5px;font-weight:600;color:var(--link)}
+.proj-name:hover{text-decoration:underline}
+.badge-public{
+  font-size:11px;font-weight:600;color:var(--fg-muted);border:1px solid var(--border);
+  border-radius:999px;padding:0 8px;line-height:19px;
+}
+.proj-desc{font-size:14px;color:var(--fg-muted);margin:9px 0 12px;line-height:1.55;flex:1}
+.proj .pills{margin-bottom:14px}
+.proj-foot{
+  display:flex;align-items:center;gap:16px;font-size:12.5px;color:var(--fg-muted);
+  border-top:1px solid var(--border-muted);padding-top:12px;flex-wrap:wrap;
+}
+.lang{display:inline-flex;align-items:center;gap:6px}
+.lang-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.proj-foot .gh-link{margin-left:auto;font-weight:600;font-size:14px;display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
+
+/* CSS-drawn mock UI headers */
+.mock{position:absolute;inset:0;padding:14px 16px;font-family:ui-monospace,Menlo,monospace}
+.mock .win-dots{display:flex;gap:5px;margin-bottom:12px}
+.mock .win-dots i{width:9px;height:9px;border-radius:50%;display:block}
+.mock-isle{background:linear-gradient(135deg,#ddf4ff,#f6f8fa 60%,#dafbe1)}
+html[data-theme="dark"] .mock-isle{background:linear-gradient(135deg,#161b22,#0d1117 60%,#1c2b1e)}
+.isle-pill{
+  margin:6px auto 14px;width:min(300px,86%);background:var(--bg);border:1px solid var(--border);border-radius:999px;
+  color:var(--fg);box-shadow:0 4px 14px rgba(31,35,40,.12);
+  display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:12px;
+}
+html[data-theme="dark"] .isle-pill{background:#000;border-color:#30363d;color:#f0f6fc;box-shadow:none}
+.eq{display:flex;gap:2.5px;align-items:flex-end;height:14px}
+.eq i{width:3px;background:#1a7f37;border-radius:2px;display:block}
+html[data-theme="dark"] .eq i{background:#3fb950}
+.isle-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.isle-row span{
+  background:var(--bg);border:1px solid var(--border);color:var(--fg-muted);
+  border-radius:8px;font-size:10.5px;padding:5px 9px;
+}
+html[data-theme="dark"] .isle-row span{background:rgba(240,246,252,.08);border-color:rgba(240,246,252,.14);color:#c9d1d9}
+.mock-file{background:linear-gradient(135deg,#ddf4ff,#f6f8fa)}
+html[data-theme="dark"] .mock-file{background:linear-gradient(135deg,#12233d,#151b23)}
+.file-row{display:flex;gap:14px;align-items:center}
+.folders{display:grid;grid-template-columns:repeat(3,44px);gap:9px}
+.folder{height:34px;border-radius:6px;background:#54aeff;position:relative;opacity:.92}
+.folder::before{content:"";position:absolute;top:-6px;left:0;width:18px;height:8px;border-radius:3px 6px 0 0;background:#54aeff}
+.folder.f2{background:#2ea043}.folder.f2::before{background:#2ea043}
+.folder.f3{background:#d4a72c}.folder.f3::before{background:#d4a72c}
+.qr{width:58px;height:58px;flex:none;border-radius:6px;background:
+  conic-gradient(#1f2328 25%,#fff 0 50%,#1f2328 0 75%,#fff 0) 0 0/14px 14px;
+  border:4px solid #fff;box-shadow:0 1px 4px rgba(31,35,40,.25)}
+.perm-chips{display:flex;flex-direction:column;gap:6px;font-size:10.5px}
+.perm-chips span{background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--fg-muted);white-space:nowrap}
+.perm-chips span.on{color:var(--green);border-color:var(--green);font-weight:700}
+.mock-wallet{background:linear-gradient(135deg,#dafbe1,#f6f8fa 60%,#ddf4ff)}
+html[data-theme="dark"] .mock-wallet{background:linear-gradient(135deg,#0d2b1d,#123524 55%,#0d1117)}
+.phone{
+  width:150px;margin:0 auto;background:var(--bg);border:1px solid var(--border);border-radius:16px;
+  box-shadow:0 4px 14px rgba(31,35,40,.12);
+  padding:12px 14px;color:var(--fg);
+}
+html[data-theme="dark"] .phone{background:#0d1117;border-color:#30363d;color:#f0f6fc;box-shadow:none}
+.phone .bal-lbl{font-size:9.5px;color:var(--fg-muted);letter-spacing:.1em}
+.phone .bal{font-size:19px;font-weight:700;font-family:-apple-system,"Segoe UI",sans-serif}
+.bars{display:flex;gap:5px;align-items:flex-end;height:34px;margin-top:9px}
+.bars i{flex:1;background:#2ea043;border-radius:3px 3px 0 0;display:block}
+.bars i.dim{background:var(--border)}
+html[data-theme="dark"] .bars i.dim{background:#30363d}
+.mock-odoo{background:linear-gradient(135deg,#f3eef2,#f6f8fa)}
+html[data-theme="dark"] .mock-odoo{background:linear-gradient(135deg,#2a1e2e,#151b23)}
+.app-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:330px;margin:2px auto 0}
+.tile{
+  aspect-ratio:1.25;border-radius:9px;display:grid;place-items:center;color:#fff;
+  font-size:15px;font-weight:700;font-family:-apple-system,"Segoe UI",sans-serif;
+  box-shadow:0 2px 6px rgba(31,35,40,.16);
+}
+.mock-elite{background:linear-gradient(135deg,#fff1e5,#f6f8fa)}
+html[data-theme="dark"] .mock-elite{background:linear-gradient(135deg,#33200f,#151b23)}
+.ticket{
+  max-width:340px;margin:0 auto;background:var(--bg);border:1px solid var(--border);
+  border-radius:8px;padding:11px 14px;font-family:-apple-system,"Segoe UI",sans-serif;
+}
+.ticket .t-row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--fg-muted);padding:3px 0}
+.ticket .t-row b{color:var(--fg);font-size:12.5px}
+.pulse{flex:1;height:16px}
+.tag-open{color:#bc4c00;background:#fff1e5;border-radius:999px;font-size:10px;font-weight:700;padding:1px 8px}
+.tag-done{color:#1a7f37;background:#dafbe1;border-radius:999px;font-size:10px;font-weight:700;padding:1px 8px}
+html[data-theme="dark"] .tag-open{background:rgba(219,109,40,.18);color:#f0883e}
+html[data-theme="dark"] .tag-done{background:rgba(46,160,67,.18);color:#3fb950}
+.mock-news{background:linear-gradient(135deg,#ffebe9,#f6f8fa 65%)}
+html[data-theme="dark"] .mock-news{background:linear-gradient(135deg,#2b0d12,#161b22 65%)}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto}
+.chan{
+  background:var(--bg);border:1px solid var(--border);border-radius:7px;
+  color:var(--fg);font-size:10.5px;padding:8px 9px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;
+}
+html[data-theme="dark"] .chan{background:rgba(240,246,252,.07);border-color:rgba(240,246,252,.15);color:#f0f6fc}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#f85149;flex:none;box-shadow:0 0 0 3px rgba(248,81,73,.22)}
+
+/* ---------- Projects tab ---------- */
+.proj-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.search-box{
+  flex:1;min-width:220px;display:flex;align-items:center;gap:8px;
+  border:1px solid var(--border);border-radius:6px;padding:0 12px;background:var(--bg);
+  box-shadow:inset 0 1px 0 rgba(31,35,40,.04);
+}
+.search-box:focus-within{border-color:var(--link);box-shadow:0 0 0 3px var(--pill-bg)}
+.search-box svg{color:var(--fg-faint);flex:none}
+.search-box input{
+  border:none;outline:none;background:transparent;color:var(--fg);
+  font:inherit;font-size:16px;height:44px;width:100%;
+}
+.search-box input::placeholder{color:var(--fg-faint);opacity:1}
+.filter-btns{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{
+  border:1px solid var(--border);background:var(--btn-bg);border-radius:999px;
+  padding:8px 16px;font-size:14px;font-weight:500;min-height:44px;
+}
+.filter-btn:hover{background:var(--btn-hover)}
+.filter-btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:700;box-shadow:inset 0 0 0 1px var(--fg)}
+.result-count{font-size:13px;color:var(--fg-muted);margin:12px 0 16px}
+.result-count b{color:var(--fg)}
+#projectsGrid{min-height:320px}
+.no-results{
+  border:1px dashed var(--border);border-radius:8px;padding:36px 20px;text-align:center;color:var(--fg-muted);
+  display:none;
+}
+.no-results.show{display:block}
+.no-results b{color:var(--fg);display:block;font-size:16px;margin-bottom:4px}
+
+
+/* ---------- Skills ---------- */
+.lang-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;border:1px solid var(--border-muted);margin:18px 0 14px}
+.lang-bar i{display:block;height:100%}
+.lang-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--fg-muted)}
+.lang-legend .lang b{color:var(--fg);font-weight:600}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.skill-card{border:1px solid var(--border);border-radius:8px;padding:20px;background:var(--bg);box-shadow:var(--shadow);
+  transition:border-color .18s,transform .18s,box-shadow .18s}
+.skill-card:hover{border-color:var(--link);transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.skill-card h3{margin:0 0 6px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.skill-card p{margin:0 0 14px;font-size:14px;color:var(--fg-muted);line-height:1.55}
+
+/* ---------- Experience ---------- */
+.timeline{position:relative;margin:8px 0 0;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--border-muted)}
+.commit{position:relative;padding:0 0 30px}
+.commit:last-child{padding-bottom:6px}
+.commit-dot{
+  position:absolute;left:-34px;top:2px;width:24px;height:24px;border-radius:50%;
+  background:var(--bg-subtle);border:1px solid var(--border);display:grid;place-items:center;color:var(--fg-muted);
+}
+.commit-dot.green{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.commit-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.commit-head h3{margin:0;font-size:17.5px;font-weight:600}
+.release-tag{
+  font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:700;
+  color:var(--green);border:1px solid var(--green);border-radius:999px;padding:1px 10px;
+}
+.commit-meta{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--fg-muted);margin:4px 0 10px}
+.commit ul{margin:0;padding-left:19px;color:var(--fg-muted);font-size:14.5px}
+.commit li{margin:5px 0}
+.commit li b{color:var(--fg);font-weight:600}
+
+/* ---------- Contact ---------- */
+.contact-banner{
+  display:flex;gap:13px;align-items:flex-start;border:1px solid var(--green);
+  background:var(--green-bg);border-radius:8px;padding:18px 20px;margin-bottom:18px;
+}
+html[data-theme="light"] .contact-banner{background:#dafbe1}
+.contact-banner .dot{width:12px;height:12px;border-radius:50%;background:#2ea043;flex:none;margin-top:5px}
+.contact-banner h3{margin:0 0 3px;font-size:17px}
+.contact-banner p{margin:0;font-size:14px;color:var(--fg-muted)}
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.social-card{
+  border:1px solid var(--border);border-radius:8px;padding:22px;background:var(--bg);
+  color:var(--fg);display:block;box-shadow:var(--shadow);
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.social-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-hover);text-decoration:none}
+.social-ico{
+  width:44px;height:44px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px;
+  background:var(--bg-subtle);border:1px solid var(--border-muted);color:var(--fg);
+}
+.social-card h3{margin:0 0 3px;font-size:16px}
+.social-card .handle{color:var(--link);font-size:14px;font-weight:500;word-break:break-all}
+.social-card p{margin:9px 0 0;font-size:13.5px;color:var(--fg-muted);line-height:1.5}
+
+/* Featured project strip (Overview) */
+.proj.featured{display:grid;grid-template-columns:1.05fr 1fr}
+.proj.featured .proj-visual{aspect-ratio:auto;height:100%;min-height:230px;border-bottom:none;border-right:1px solid var(--border-muted)}
+.featured-tag{
+  font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:.08em;
+  color:var(--green);border:1px solid var(--green);border-radius:999px;padding:1px 10px;
+}
+.view-all-row{display:flex;justify-content:center;margin:18px 0 4px}
+.view-all-btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);
+  background:var(--btn-bg);border-radius:6px;padding:10px 20px;font-size:14px;font-weight:600;
+  color:var(--fg);min-height:44px;
+}
+.view-all-btn:hover{background:var(--btn-hover);border-color:var(--link);color:var(--link);text-decoration:none}
+
+/* ---------- Skills (visual) ---------- */
+.lang-bar i{width:var(--w);transform-origin:left;animation:growbar 1s cubic-bezier(.22,.8,.3,1) both}
+@keyframes growbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lang-legend .pct{color:var(--fg-muted);font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.skill-card .skill-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.skill-card .skill-head h3{margin:0}
+.skill-card .skill-head .build-icon{width:42px;height:42px;border-radius:10px;font-size:19px}
+.meters{margin:14px 0 16px;display:grid;gap:11px}
+.meter-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:5px}
+.meter-top b{font-weight:600}
+.meter-top span{color:var(--fg-muted);font-family:ui-monospace,Menlo,monospace;font-size:11.5px;white-space:nowrap}
+.meter-track{height:8px;border-radius:999px;background:var(--bg-inset);border:1px solid var(--border-muted);overflow:hidden}
+.meter-fill{height:100%;width:var(--p);border-radius:999px;transform-origin:left;animation:growbar 1.1s cubic-bezier(.22,.8,.3,1) both}
+.fill-green{background:#2ea043}.fill-blue{background:#0969da}.fill-purple{background:#8250df}.fill-orange{background:#bc4c00}
+html[data-theme="dark"] .fill-green{background:#3fb950}
+html[data-theme="dark"] .fill-blue{background:#4493f8}
+html[data-theme="dark"] .fill-purple{background:#bc8cff}
+html[data-theme="dark"] .fill-orange{background:#f0883e}
+.topic-cloud{margin-top:16px}
+.topic-cloud .pills{gap:8px}
+.topic-cloud .pill{font-size:13px;padding:4px 13px;line-height:22px}
+.exploring{
+  margin-top:16px;border:1px solid var(--border);border-radius:8px;padding:20px 22px;
+  background:linear-gradient(120deg,var(--green-bg),var(--pill-bg));box-shadow:var(--shadow);
+}
+.exploring h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:9px}
+.exploring p{margin:0 0 13px;font-size:14px;color:var(--fg-muted)}
+.exploring .pills .pill{background:var(--bg);border:1px solid var(--border-muted);color:var(--fg)}
+
+/* ---------- Experience (segregated) ---------- */
+.exp-toggle{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 22px}
+.exp-group{margin-bottom:34px}
+.exp-group[hidden]{display:none}
+.exp-group-head{
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:0 0 6px;
+  padding-bottom:12px;border-bottom:1px solid var(--border-muted);
+}
+.exp-group-head h3{margin:0;font-size:19px;font-weight:600}
+.branch-label{
+  font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:600;
+  border:1px solid var(--border);border-radius:999px;padding:2px 11px;color:var(--fg-muted);
+  background:var(--bg-subtle);display:inline-flex;align-items:center;gap:6px;
+}
+.branch-label .bdot{width:8px;height:8px;border-radius:50%;flex:none}
+.exp-group-sub{color:var(--fg-muted);font-size:14px;margin:0 0 18px}
+.commit-dot.blue{background:var(--pill-bg);border-color:var(--link);color:var(--link)}
+.commit-dot.purple{background:#fbefff;border-color:#8250df;color:#8250df}
+html[data-theme="dark"] .commit-dot.purple{background:rgba(163,113,247,.16);border-color:#bc8cff;color:#bc8cff}
+.release-tag.blue{color:var(--link);border-color:var(--link)}
+.release-tag.purple{color:#8250df;border-color:#8250df}
+html[data-theme="dark"] .release-tag.purple{color:#bc8cff;border-color:#bc8cff}
+
+/* ---------- Contact (Connect + Reach Me Out) ---------- */
+.reach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+.reach-card{
+  border:1px solid var(--border);border-radius:10px;padding:24px;background:var(--bg);
+  color:var(--fg);display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.reach-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-hover);text-decoration:none}
+.reach-card .best-for{
+  font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;
+  color:var(--green);margin:0 0 12px;
+}
+.reach-card h3{margin:0 0 3px;font-size:19px}
+.reach-card .handle{color:var(--link);font-size:14px;font-weight:500;word-break:break-all}
+.reach-card p{margin:10px 0 18px;font-size:14px;color:var(--fg-muted);line-height:1.55;flex:1}
+.reach-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--border);background:var(--btn-bg);border-radius:6px;
+  padding:10px 16px;font-size:14px;font-weight:600;color:var(--fg);min-height:44px;
+}
+.reach-card:hover .reach-cta{border-color:var(--link);color:var(--link)}
+.social-ico.brand-linkedin{background:#ddf4ff;color:#0969da;border-color:#b6e3ff}
+.social-ico.brand-instagram{background:#ffeff7;color:#bf3989;border-color:#ffd3eb}
+.social-ico.brand-facebook{background:#ddf4ff;color:#0969da;border-color:#b6e3ff}
+.social-ico.brand-pinterest{background:#ffebe9;color:#cf222e;border-color:#ffcecb}
+html[data-theme="dark"] .social-ico.brand-linkedin{background:rgba(56,139,253,.16);color:#4493f8;border-color:rgba(56,139,253,.35)}
+html[data-theme="dark"] .social-ico.brand-instagram{background:rgba(219,97,162,.16);color:#f778ba;border-color:rgba(219,97,162,.35)}
+html[data-theme="dark"] .social-ico.brand-facebook{background:rgba(56,139,253,.16);color:#4493f8;border-color:rgba(56,139,253,.35)}
+html[data-theme="dark"] .social-ico.brand-pinterest{background:rgba(248,81,73,.16);color:#ff7b72;border-color:rgba(248,81,73,.35)}
+.social-ico .brand-letter{font-size:21px;font-weight:800;line-height:1;font-family:Georgia,serif}
+
+footer{
+  border-top:1px solid var(--border-muted);margin-top:10px;
+}
+.footer-inner{
+  max-width:1280px;margin:0 auto;padding:22px 24px 34px;display:flex;gap:16px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--fg-muted);align-items:center;
+}
+.footer-inner .mid{flex:1;text-align:center}
+.footer-inner button{color:var(--fg-muted);font-size:13px;padding:10px 8px;min-height:44px}
+.footer-inner button:hover{color:var(--link)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;gap:26px;padding-top:22px}
+  .sidebar{position:static}
+  .side-top{display:flex;gap:20px;align-items:center}
+  .avatar-wrap{width:118px;flex:none}
+  .avatar{font-size:34px}
+  .status-dot{width:26px;height:26px}
+  .status-dot::after{width:11px;height:11px}
+  .sidebar h1{margin-top:0;font-size:24px}
+  .sidebar .username{font-size:18px}
+  .sidebar .bio{margin-top:8px}
+}
+@media (max-width:720px){
+  .topbar{padding:9px 14px;gap:10px}
+  .topbar .jump{display:none}
+  .topbar nav button:not(.keep){display:none}
+  .tabbar{top:52px}
+  .tabbar-inner{padding:0 8px;gap:8px;flex-wrap:nowrap}
+  .tab{padding:12px 2px 11px;font-size:12.5px;gap:4px;flex:1;justify-content:center;white-space:nowrap}
+  .tab svg,.tab .count{display:none}
+  .open-gh{display:none}
+  .layout{padding:20px 16px 44px}
+  .card-body{padding:22px 18px 24px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-bottom:1px solid var(--border-muted)}
+  .stat:nth-child(2n){border-right:none}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+  .build-grid,.proj-grid,.skill-grid,.social-grid,.reach-grid{grid-template-columns:1fr}
+  .proj.featured{grid-template-columns:1fr}
+  .proj.featured .proj-visual{aspect-ratio:16/9;min-height:0;border-right:none;border-bottom:1px solid var(--border-muted)}
+  .file-row{gap:9px}
+  .folders{grid-template-columns:repeat(3,34px);gap:7px}
+  .folder{height:27px}
+  .qr{width:44px;height:44px}
+  .perm-chips span{font-size:9.5px;padding:2px 7px}
+  .footer-inner .mid{text-align:left;flex-basis:100%;order:3}
+}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <header class="github-header">
-    <a class="menu-button" href="#profile-nav" aria-label="Jump to profile navigation">☰</a>
-    <a class="github-mark" href="#top" aria-label="Sree Ram MS home"><span>SR</span></a>
-    <a class="header-account" href="#top">Sree-Ram-MS</a>
-    <div class="header-search"><span class="search-symbol">⌕</span><span>Search or jump to...</span><kbd>/</kbd></div>
-    <nav class="header-links" aria-label="Site navigation">
-      <a href="#projects" data-page="projects">Work <span>⌄</span></a>
-      <a href="#skills" data-page="skills">Skills <span>⌄</span></a>
-      <a href="#overview" data-page="overview">About</a>
-    </nav>
-    <div class="header-actions">
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span></button>
-      <a class="header-avatar" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noreferrer" aria-label="Open GitHub profile">SR</a>
-    </div>
-  </header>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <main id="top" class="page-shell">
-    <div class="profile-tabs" id="profile-nav" role="tablist" aria-label="Portfolio pages">
-      <div class="mobile-profile-name"><span class="mini-avatar">SR</span><b>Sree-Ram-MS</b></div>
-      <button class="profile-tab active" type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-page="overview"><span class="tab-icon">▤</span> Overview</button>
-      <button class="profile-tab" type="button" role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" data-page="projects"><span class="tab-icon">▣</span> Projects <span class="tab-count">1</span></button>
-      <button class="profile-tab" type="button" role="tab" id="tab-skills" aria-selected="false" aria-controls="panel-skills" data-page="skills"><span class="tab-icon">◇</span> Skills</button>
-      <button class="profile-tab" type="button" role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" data-page="contact"><span class="tab-icon">◉</span> Contact</button>
-      <a class="external-profile" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noreferrer">Open GitHub ↗</a>
-    </div>
+<header class="topbar">
+  <span class="mark" aria-hidden="true">SR</span>
+  <span class="repo-name">Sree-Ram-MS</span>
+  <button class="jump" id="jumpBtn" type="button" aria-label="Search projects">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+    Search or jump to…
+    <kbd>/</kbd>
+  </button>
+  <nav aria-label="Quick links">
+    <button type="button" data-goto="projects">Work</button>
+    <button type="button" data-goto="skills">Skills</button>
+    <button type="button" data-goto="experience">About</button>
+    <button type="button" class="theme-btn keep" id="themeBtn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><span>Dark</span></button>
+    <span class="avatar-sm" aria-hidden="true">SR</span>
+  </nav>
+</header>
 
-    <div class="profile-layout" id="content">
-      <aside class="profile-sidebar" aria-label="Profile details">
-        <div class="avatar-wrap">
-          <div class="avatar-art" aria-hidden="true"><span>SR</span><i></i><b></b></div>
-          <img class="profile-avatar-image" src="https://github.com/Sree-Ram-MS.png?size=480" alt="Sree Ram MS profile picture">
-          <span class="status-emoji" title="Building something useful">✳</span>
-        </div>
+<div class="tabbar">
+  <div class="tabbar-inner" role="tablist" aria-label="Portfolio sections">
+    <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview" type="button">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2.75C0 1.784.784 1 1.75 1h12.5C15.216 1 16 1.784 16 2.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25Z"/><path d="M3.5 6.5a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5a.75.75 0 0 1-.75-.75Zm0 3a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5a.75.75 0 0 1-.75-.75Z"/></svg>
+      Overview
+    </button>
+    <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" data-tab="projects" type="button">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+      Projects <span class="count">6</span>
+    </button>
+    <button class="tab" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" data-tab="skills" type="button">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 0 1.06L1.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.06 0Z"/></svg>
+      Skills
+    </button>
+    <button class="tab" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" data-tab="experience" type="button">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.5 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM8 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0Z"/><path d="M4.5 9.5v1.75c0 .138.112.25.25.25h6.5a.25.25 0 0 0 .25-.25V9.5a.75.75 0 0 1 1.5 0v1.75A1.75 1.75 0 0 1 11.25 13h-6.5A1.75 1.75 0 0 1 3 11.25V9.5a.75.75 0 0 1 1.5 0Z"/></svg>
+      Experience
+    </button>
+    <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" data-tab="contact" type="button">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 3.75v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25Z"/><path d="M8 8.75 1.6 4.6a.75.75 0 0 1 .8-1.27L8 7.05l5.6-3.72a.75.75 0 0 1 .8 1.27Z"/></svg>
+      Contact
+    </button>
+    <span class="spacer"></span>
+    <a class="open-gh" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noopener">Open GitHub ↗</a>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="side-top">
+      <div class="avatar-wrap">
+        <div class="avatar" role="img" aria-label="Sree Ram MS avatar">SR</div>
+        <span class="status-dot" title="Open to opportunities" aria-hidden="true"></span>
+      </div>
+      <div>
         <h1>Sree Ram MS</h1>
-        <p class="username">Sree-Ram-MS</p>
-        <p class="profile-bio">Odoo developer building business software and exploring useful tools for the Linux desktop.</p>
-        <a class="follow-button" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noreferrer">View GitHub profile</a>
-        <div class="sidebar-links">
-          <p><span>⌘</span> Odoo development</p>
-          <p><span>◈</span> Linux &amp; GNOME</p>
-          <p><span>⌁</span> Open-source software</p>
-        </div>
-        <div class="profile-divider"></div>
-        <p class="sidebar-caption">A little more about my work</p>
-        <div class="sidebar-tags"><span>ERP</span><span>Desktop</span><span>Interfaces</span><span>Open source</span></div>
-        <a class="sidebar-github" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noreferrer"><span class="gh-mini">↗</span> github.com/Sree-Ram-MS</a>
-      </aside>
-
-      <div class="profile-main">
-        <div class="page-transition-stage" aria-live="polite">
-          <section class="view-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-view-panel="overview">
-            <section class="readme-panel">
-              <div class="readme-title"><span class="readme-book">▤</span><span>README.md</span><span class="readme-dots">···</span></div>
-              <div class="readme-content">
-                <div class="readme-kicker"><span class="kicker-dot"></span> DEVELOPER / BUILDER / CURIOUS BY DEFAULT</div>
-                <h2>Hi, I’m Sree Ram <span class="wave">👋</span></h2>
-                <p class="readme-lead">I work with Odoo, build around business workflows, and follow interesting problems beyond the ERP screen.</p>
-                <p>For me, good software starts with understanding how work actually moves: what information people need, where tasks get stuck, and what would make the next step clearer. I enjoy turning that understanding into maintainable systems with a thoughtful interface.</p>
-                <p>My open-source project <a href="https://github.com/Sree-Ram-MS/Isle-Dynamic-Island-Extension" target="_blank" rel="noreferrer">Isle</a> takes that curiosity to the Linux desktop. It brings everyday tools into a GNOME Shell extension, from music and focus sessions to reminders and system details.</p>
-                <div class="readme-callout"><span class="callout-mark">✳</span><span>Business logic at work. Small useful tools after hours.<br><b>Always looking for the cleanest way to connect the pieces.</b></span></div>
-                <div class="readme-subhead"><span class="markdown-mark">##</span><h3>What I like to build</h3></div>
-                <div class="interest-grid">
-                  <article><span class="interest-icon">▦</span><div><h4>Business systems</h4><p>Odoo features and workflows that help the moving parts of an operation fit together.</p></div></article>
-                  <article><span class="interest-icon">⌘</span><div><h4>Desktop utilities</h4><p>Linux and GNOME tools that make small everyday tasks easier to reach.</p></div></article>
-                  <article><span class="interest-icon">◫</span><div><h4>Thoughtful interfaces</h4><p>Clear hierarchy, useful feedback, and motion that makes a system easier to understand.</p></div></article>
-                  <article><span class="interest-icon">⌁</span><div><h4>Practical automation</h4><p>Reduce repeated steps and let the software take care of the predictable parts.</p></div></article>
-                </div>
-                <div class="overview-project">
-                  <div><span class="overview-project-label">FEATURED PROJECT</span><h3>Isle <span>↗</span></h3><p>A GNOME Shell extension that brings ten everyday utilities together on the Linux desktop.</p></div>
-                  <button type="button" class="inline-page-link" data-page="projects">Open project page <span>→</span></button>
-                </div>
-                <div class="overview-bottom"><span>ODOO / LINUX / OPEN SOURCE</span><button type="button" class="inline-page-link" data-page="skills">Browse my skills <span>→</span></button></div>
-              </div>
-            </section>
-          </section>
-
-          <section class="view-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" data-view-panel="projects" aria-hidden="true">
-            <div class="view-heading"><div><p class="view-eyebrow">PROJECTS / OPEN SOURCE</p><h2>Things I’ve built.</h2></div><span class="view-index">01 FEATURED PROJECT</span></div>
-            <article class="project-page-card">
-              <div class="project-page-top"><span class="repo-icon isle-icon">i</span><div><a href="https://github.com/Sree-Ram-MS/Isle-Dynamic-Island-Extension" target="_blank" rel="noreferrer">Isle-Dynamic-Island-Extension</a><small>Public repository · GNOME Shell · Linux</small></div><span class="public-badge">OPEN SOURCE</span></div>
-              <div class="project-page-art" aria-label="Animated three-dimensional preview of Isle">
-                <div class="project-art-grid"></div><div class="project-art-glow"></div>
-                <div class="project-device" data-tilt>
-                  <div class="device-title"><span>ISLE / DAILY SPACE</span><span>09:41</span></div>
-                  <div class="device-landscape"><div class="device-sun"></div><div class="device-hill hill-back"></div><div class="device-hill hill-front"></div>
-                    <div class="device-notch"><div class="device-notch-head"><span>◉ ISLE</span><span>MONDAY · 09:41</span></div><div class="device-music"><span class="device-cover">☼</span><span><b>Soft Focus</b><small>Music · Focus · Daily tools</small></span><i>Ⅱ</i></div><div class="device-focus"><span>FOCUS SESSION</span><b>18:42</b></div><div class="device-progress"><i></i></div></div>
-                    <div class="device-dock"><i>◈</i><i>▦</i><i>◉</i><i>⌁</i><i>＋</i></div>
-                  </div>
-                </div>
-                <span class="project-art-tag art-tag-left">GJS / GNOME SHELL</span><span class="project-art-tag art-tag-right">10 FOCUSED PAGES</span>
-              </div>
-              <div class="project-page-body">
-                <div class="project-summary"><span class="markdown-mark">###</span><div><h3>A little notch. A lot going on.</h3><p>Isle is an independent GNOME Shell extension inspired by the desktop notch concept. It gathers useful daily tools in one compact place, keeping the interface close at hand without turning the desktop into another dashboard.</p></div></div>
-                <div class="project-details-grid">
-                  <div><h4>What it brings together</h4><p>Music and synced lyrics, focus and water timers, a file and text shelf, to-dos, calendar reminders, wallpaper switching, battery and hardware status.</p></div>
-                  <div><h4>How it is organized</h4><p>Focused pages sit on top of shared JavaScript services for playback, timers, storage, and system state. Styling and settings live alongside the GNOME Shell extension code.</p></div>
-                </div>
-                <div class="project-page-footer"><div class="repo-meta"><span><i class="language-dot js-language"></i> JavaScript</span><span>CSS</span><span>Shell</span></div><a class="repo-action" href="https://github.com/Sree-Ram-MS/Isle-Dynamic-Island-Extension" target="_blank" rel="noreferrer">Explore the source code ↗</a></div>
-              </div>
-            </article>
-            <div class="project-pages-list"><div class="pages-list-head"><span>THE TEN ISLE SPACES</span><span>ONE DESKTOP EXTENSION</span></div><div class="pages-list-grid"><span><i>01</i> Music</span><span><i>02</i> Lyrics</span><span><i>03</i> Focus</span><span><i>04</i> Water</span><span><i>05</i> Shelf</span><span><i>06</i> To-dos</span><span><i>07</i> Calendar</span><span><i>08</i> Wallpapers</span><span><i>09</i> Power</span><span><i>10</i> Hardware</span></div></div>
-            <div class="project-next-note"><span>MORE PROJECTS</span><p>I’m adding to this page as I publish more work. For now, you can explore my latest repositories on GitHub.</p><a href="https://github.com/Sree-Ram-MS?tab=repositories" target="_blank" rel="noreferrer">Browse all repositories ↗</a></div>
-          </section>
-
-          <section class="view-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" data-view-panel="skills" aria-hidden="true">
-            <div class="view-heading"><div><p class="view-eyebrow">SKILLS / TOOLS / PRACTICE</p><h2>My toolbox.</h2></div><span class="view-index">BUILT AROUND THE WORK</span></div>
-            <section class="skills-intro-card"><span class="skills-spark">✳</span><div><h3>Close to the system. Close to the people.</h3><p>My work spans Odoo business applications and the Linux desktop environment around them. The tools matter because of what they help people do.</p></div></section>
-            <div class="skill-groups">
-              <article class="skill-group"><div class="skill-group-icon odoo-icon">O</div><div class="skill-group-copy"><span>01 / BUSINESS SYSTEMS</span><h3>Odoo development</h3><p>Business rules, workflows, records, and connected operations. I focus on making the system fit the way work actually happens.</p><div class="skill-tags"><span>Odoo</span><span>Python</span><span>ERP</span><span>Workflow logic</span></div></div><div class="skill-dimension odoo-dimension" aria-hidden="true"><i></i><b></b><span>MODEL</span><span>FLOW</span><span>VIEW</span></div></article>
-              <article class="skill-group"><div class="skill-group-icon gnome-icon">G</div><div class="skill-group-copy"><span>02 / DESKTOP DEVELOPMENT</span><h3>Linux &amp; GNOME</h3><p>Extensions and utilities that work with the desktop. Isle is my open-source project in this space.</p><div class="skill-tags"><span>GNOME Shell</span><span>GJS</span><span>JavaScript</span><span>Linux</span></div></div><div class="skill-dimension terminal-dimension" aria-hidden="true"><div><i></i><i></i><i></i></div><span>$ gnome-extension</span><b>running ▋</b></div></article>
-              <article class="skill-group"><div class="skill-group-icon css-icon">#</div><div class="skill-group-copy"><span>03 / INTERFACE &amp; TOOLING</span><h3>Craft around the code</h3><p>Visual feedback, clear hierarchy, CSS, shell scripts, Git, and the small finishing touches that make software feel coherent.</p><div class="skill-tags"><span>CSS</span><span>Shell</span><span>Git</span><span>Interaction detail</span></div></div><div class="skill-dimension orbit-dimension" aria-hidden="true"><span>DETAIL</span><i></i><b></b></div></article>
-            </div>
-            <section class="skills-approach"><div class="section-heading"><h2><span class="section-icon">⌁</span> How I approach a build</h2><span class="muted-heading">THREE THINGS I KEEP IN MIND</span></div><div class="approach-steps"><article><span>01</span><h3>Understand the workflow</h3><p>Find the repeated task, unclear handoff, or missing context behind the request.</p></article><article><span>02</span><h3>Keep logic maintainable</h3><p>Make the business rules clear and predictable as the system grows.</p></article><article><span>03</span><h3>Polish the experience</h3><p>Use names, feedback, and interaction details to help people trust the tool.</p></article></div></section>
-            <div class="skills-note"><span>ALWAYS LEARNING</span><p>Tools serve the problem. I stay curious about better ways to connect systems and make the everyday feel simpler.</p></div>
-          </section>
-
-          <section class="view-panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" data-view-panel="contact" aria-hidden="true">
-            <div class="view-heading"><div><p class="view-eyebrow">CONTACT / OPEN DOOR</p><h2>Let’s connect.</h2></div><span class="view-index">SAY HELLO</span></div>
-            <section class="contact-page-card"><div class="contact-orbit" aria-hidden="true"><span>SR</span><i></i></div><div class="contact-page-copy"><p class="readme-lead">Have a good problem to solve?</p><p>If you’re working on an Odoo project, building something for Linux, or want to talk through an idea, you can find me on GitHub.</p><a class="contact-button" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noreferrer">Open GitHub profile <span>↗</span></a></div></section>
-            <section class="contact-links"><h3>Elsewhere</h3><a href="https://github.com/Sree-Ram-MS" target="_blank" rel="noreferrer"><span>GitHub</span><b>@Sree-Ram-MS</b><i>↗</i></a><a href="https://github.com/Sree-Ram-MS/Isle-Dynamic-Island-Extension" target="_blank" rel="noreferrer"><span>Open-source project</span><b>Isle for GNOME</b><i>↗</i></a></section>
-          </section>
-        </div>
-        <footer class="page-footer"><span>© 2026 Sree Ram MS</span><span>Built like a profile, made to be personal.</span><a href="#top">Back to top ↑</a></footer>
+        <div class="username">Sree-Ram-MS</div>
+        <p class="bio">Odoo developer building business software and exploring useful tools for the Linux desktop.</p>
       </div>
     </div>
-  </main>
-  <script src="script.js"></script>
+
+    <div class="status-line">
+      <span class="dot" aria-hidden="true"></span>
+      <span><b>Open to Odoo and product-building opportunities</b></span>
+    </div>
+
+    <a class="btn" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noopener">View GitHub profile</a>
+
+    <ul class="meta">
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m12 9.5-1.5-1.5L9 9.5 7.5 8 6 9.5 4.5 8 3 9.5V14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1Z"/><path d="M12.596 11.596 8 7 3.404 11.596a.25.25 0 1 1-.353-.353L7.646 6.646a.5.5 0 0 1 .708 0l4.595 4.595a.25.25 0 0 1-.353.354Z" transform="translate(0,-2)"/></svg>
+        Kozhikode, Kerala, India
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.75 0a.75.75 0 0 1 .75.75V8h6.75a.75.75 0 0 1 0 1.5H8.5v5.75a.75.75 0 0 1-1.5 0V9.5H.75a.75.75 0 0 1 0-1.5H7V.75A.75.75 0 0 1 7.75 0Z" transform="scale(.9) translate(1,1)"/></svg>
+        Odoo development
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Z"/><path d="M8 3.25a4.75 4.75 0 1 0 0 9.5 4.75 4.75 0 0 0 0-9.5Z" opacity=".45"/></svg>
+        Linux &amp; GNOME
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.78 8.75a.75.75 0 0 1-.75-.75V4.81c0-.414.336-.75.75-.75h4.44a.75.75 0 0 1 .75.75V8a.75.75 0 0 1-.75.75H9.28l-.53 1.06a.75.75 0 0 1-1.34 0L6.88 8.75ZM10.25 5.56H5.75V7.25h.59a.75.75 0 0 1 .67.41l.49.98.49-.98a.75.75 0 0 1 .67-.41h1.59Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Zm0 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"/></svg>
+        Open-source software
+      </li>
+    </ul>
+
+    <hr>
+    <p class="side-label">A little more about my work</p>
+    <div class="pills">
+      <span class="pill gray">ERP</span>
+      <span class="pill gray">Desktop</span>
+      <span class="pill gray">Interfaces</span>
+      <span class="pill gray">Open source</span>
+      <span class="pill gray">Automation</span>
+      <span class="pill gray">Flutter</span>
+    </div>
+
+    <ul class="side-links">
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.21-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        <a href="https://github.com/Sree-Ram-MS" target="_blank" rel="noopener">github.com/Sree-Ram-MS</a>
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.94 8a2 2 0 1 1-4-.002A2 2 0 0 1 3.94 8ZM3.5 6.25a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-6.5a.25.25 0 0 0-.25-.25ZM11.06 6.5c-.44 0-.75.31-1 .67V6.5a.25.25 0 0 0-.25-.25h-1.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25V9.41c0-.636.286-1.016.92-1.016.625 0 .83.42.83 1.016V13a.25.25 0 0 0 .25.25h1.5a.25.25 0 0 0 .25-.25V9.5c0-1.878-1.012-3-2.75-3ZM3.44 1.75a1.69 1.69 0 1 0 0 3.38 1.69 1.69 0 0 0 0-3.38Z" transform="translate(1.2,1) scale(.88)"/></svg>
+        <a href="https://linkedin.com/in/sree-ram-ms" target="_blank" rel="noopener">linkedin.com/in/sree-ram-ms</a>
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 0 8 14.5 6.5 6.5 0 0 0 8 1.5ZM8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0Z"/><path d="M8 4.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Zm0-1.5a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5Z"/></svg>
+        <a href="https://instagram.com/s_r_ms" target="_blank" rel="noopener">instagram.com/s_r_ms</a>
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm2.2 5.1H8.9v1.6h1.5l-.2 1.7H8.9V15H6.6V8.4H5.2V6.7h1.4V5.4c0-1.5.8-2.4 2.5-2.4h1.3v1.7h-.9c-.5 0-.6.2-.6.7v.7Z" transform="scale(.92) translate(.7,.7)"/></svg>
+        <a href="https://facebook.com/profile.php?id=100010603961140" target="_blank" rel="noopener">facebook.com/Sree Ram MS</a>
+      </li>
+      <li>
+        <span aria-hidden="true" style="width:16px;text-align:center;font-family:Georgia,serif;font-weight:800;color:var(--fg-muted)">P</span>
+        <a href="https://pinterest.com/RamS6M5" target="_blank" rel="noopener">pinterest.com/RamS6M5</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main id="main" tabindex="-1">
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="card">
+        <div class="card-head">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
+          README.md
+          <span class="dots" aria-hidden="true">···</span>
+        </div>
+        <div class="card-body">
+          <p class="eyebrow">DEVELOPER / BUILDER / CURIOUS BY DEFAULT</p>
+          <h2 class="hero-title">Hi, I’m Sree Ram 👋</h2>
+          <p class="role-line" aria-live="polite"><span id="roleText">// Odoo developer</span><span class="cursor" aria-hidden="true"></span></p>
+
+          <p class="lede">I work with Odoo, build around business workflows, and follow interesting problems beyond the ERP screen.</p>
+          <p class="body-text">For me, good software starts with understanding how work actually moves: what information people need, where tasks get stuck, and what would make the next step clearer. I enjoy turning that understanding into maintainable systems with a thoughtful interface.</p>
+          <p class="body-text">My open-source project <a href="https://github.com/Sree-Ram-MS/Isle-Dynamic-Island-Extension" target="_blank" rel="noopener">Isle</a> takes that curiosity to the Linux desktop, and <a href="https://github.com/Sree-Ram-MS/File-Bridge" target="_blank" rel="noopener">FileBridge</a> makes sharing folders on a local network feel like a proper product. <span class="muted">Business logic at work, small useful tools after hours — always looking for the cleanest way to connect the pieces.</span></p>
+
+          <div class="hero-cta">
+            <a class="cta-primary" href="#projects" data-goto="projects">View projects</a>
+            <a class="cta-secondary" href="#contact" data-goto="contact">Get in touch</a>
+          </div>
+
+          <div class="stats" aria-label="Highlights">
+            <div class="stat">
+              <div class="num"><span data-count="32">0</span></div>
+              <div class="lbl">public repositories on GitHub</div>
+            </div>
+            <div class="stat">
+              <div class="num"><span data-count="6">0</span></div>
+              <div class="lbl">major projects in the Projects tab</div>
+            </div>
+            <div class="stat">
+              <div class="num"><span data-count="10">0</span></div>
+              <div class="lbl">everyday utilities inside Isle</div>
+            </div>
+            <div class="stat">
+              <div class="stack">Odoo <span>·</span> Python <span>·</span> Flutter</div>
+              <div class="lbl">core stack, plus GNOME &amp; the web</div>
+            </div>
+          </div>
+
+          <h3 class="section-title"><span class="hash">##</span> What I like to build</h3>
+          <p class="section-sub">Four kinds of problems I keep coming back to.</p>
+          <div class="build-grid">
+            <div class="build-card">
+              <span class="build-icon bi-blue" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <div>
+                <h3>Business systems</h3>
+                <p>Odoo features and workflows that help the moving parts of an operation fit together.</p>
+              </div>
+            </div>
+            <div class="build-card">
+              <span class="build-icon bi-green" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></span>
+              <div>
+                <h3>Desktop utilities</h3>
+                <p>Linux and GNOME tools that make small everyday tasks easier to reach.</p>
+              </div>
+            </div>
+            <div class="build-card">
+              <span class="build-icon bi-purple" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg></span>
+              <div>
+                <h3>Thoughtful interfaces</h3>
+                <p>Clear hierarchy, useful feedback, and motion that makes a system easier to understand.</p>
+              </div>
+            </div>
+            <div class="build-card">
+              <span class="build-icon bi-orange" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>
+              <div>
+                <h3>Practical automation</h3>
+                <p>Reduce repeated steps and let the software take care of the predictable parts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pinned-head">
+        <h2>Featured project</h2>
+        <span class="pin-note">One highlight here — the full set lives in Projects.</span>
+        <a href="#" data-goto="projects">View all projects →</a>
+      </div>
+      <div id="featuredProject"></div>
+      <div class="view-all-row">
+        <a class="view-all-btn" href="#" data-goto="projects">View all 6 projects →</a>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+      <h2 class="section-title" style="margin-top:2px"><span class="hash">##</span> Projects</h2>
+      <p class="section-sub">Six major projects, all public on GitHub. Search or filter by the kind of work. Card headers are placeholder previews for now — real screenshots slot into the same 16:9 frame.</p>
+
+      <div class="proj-toolbar">
+        <label class="search-box">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+          <input type="search" id="projSearch" placeholder="Find a project…" aria-label="Find a project">
+        </label>
+      </div>
+      <div class="filter-btns" id="filterBtns" role="group" aria-label="Filter projects">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="odoo" aria-pressed="false">Odoo</button>
+        <button class="filter-btn" type="button" data-filter="flutter" aria-pressed="false">Flutter</button>
+        <button class="filter-btn" type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python</button>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="proj-grid large" id="projectsGrid"></div>
+      <div class="no-results" id="noResults">
+        <b>No projects match that search</b>
+        Try a different keyword, or clear the filter to see all six.
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills">
+      <div class="card">
+        <div class="card-head">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 0 1.06L1.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.06 0Z"/></svg>
+          Languages
+          <span class="dots" aria-hidden="true">···</span>
+        </div>
+        <div class="card-body">
+          <h2 class="section-title" style="margin-top:0"><span class="hash">##</span> Main languages</h2>
+          <p class="section-sub" style="margin-bottom:0">The languages across my public work, roughly by how much I reach for each — like a repository language breakdown.</p>
+          <div class="lang-bar" role="img" aria-label="Language breakdown: Python 34 percent, JavaScript 22, Dart 18, HTML and CSS 14, TypeScript 7, Java 5">
+            <i style="--w:34%;background:#3572A5"></i>
+            <i style="--w:22%;background:#f1e05a"></i>
+            <i style="--w:18%;background:#00B4AB"></i>
+            <i style="--w:14%;background:#e34c26"></i>
+            <i style="--w:7%;background:#3178c6"></i>
+            <i style="--w:5%;background:#b07219"></i>
+          </div>
+          <div class="lang-legend">
+            <span class="lang"><span class="lang-dot" style="background:#3572A5"></span><b>Python</b> <span class="pct">34%</span></span>
+            <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span><b>JavaScript</b> <span class="pct">22%</span></span>
+            <span class="lang"><span class="lang-dot" style="background:#00B4AB"></span><b>Dart</b> <span class="pct">18%</span></span>
+            <span class="lang"><span class="lang-dot" style="background:#e34c26"></span><b>HTML / CSS</b> <span class="pct">14%</span></span>
+            <span class="lang"><span class="lang-dot" style="background:#3178c6"></span><b>TypeScript</b> <span class="pct">7%</span></span>
+            <span class="lang"><span class="lang-dot" style="background:#b07219"></span><b>Java</b> <span class="pct">5%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title"><span class="hash">##</span> Where I’m strongest</h3>
+      <p class="section-sub">Confidence, honestly labelled — daily drivers first.</p>
+      <div class="skill-grid" style="margin-top:0">
+        <div class="skill-card">
+          <div class="skill-head"><span class="build-icon bi-purple" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Odoo &amp; business systems</h3></div>
+          <p>Custom modules and workflow design — the day-to-day logic that keeps an ERP honest, from approvals and validations to reporting.</p>
+          <div class="meters">
+              <div class="meter"><div class="meter-top"><b>Odoo modules</b><span>daily driver · 92%</span></div><div class="meter-track" role="progressbar" aria-label="Odoo modules: daily driver" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92"><div class="meter-fill fill-purple" style="--p:92%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>Workflow design</b><span>strong · 88%</span></div><div class="meter-track" role="progressbar" aria-label="Workflow design: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88"><div class="meter-fill fill-purple" style="--p:88%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>PostgreSQL · XML / QWeb</b><span>comfortable · 80%</span></div><div class="meter-track" role="progressbar" aria-label="PostgreSQL · XML / QWeb: comfortable" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><div class="meter-fill fill-purple" style="--p:80%"></div></div></div>
+          </div>
+          <div class="pills"><span class="pill">Odoo</span><span class="pill">Python</span><span class="pill">PostgreSQL</span><span class="pill">XML / QWeb</span><span class="pill">ERP workflows</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-head"><span class="build-icon bi-blue" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span><h3>Backend &amp; APIs</h3></div>
+          <p>Server-side logic and APIs that mobile and web front-ends can rely on, with clean data models underneath.</p>
+          <div class="meters">
+              <div class="meter"><div class="meter-top"><b>Python</b><span>daily driver · 90%</span></div><div class="meter-track" role="progressbar" aria-label="Python: daily driver" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><div class="meter-fill fill-blue" style="--p:90%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>Django</b><span>strong · 78%</span></div><div class="meter-track" role="progressbar" aria-label="Django: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78"><div class="meter-fill fill-blue" style="--p:78%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>REST API design</b><span>comfortable · 76%</span></div><div class="meter-track" role="progressbar" aria-label="REST API design: comfortable" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76"><div class="meter-fill fill-blue" style="--p:76%"></div></div></div>
+          </div>
+          <div class="pills"><span class="pill">Django</span><span class="pill">REST API</span><span class="pill">Python</span><span class="pill">Data modelling</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-head"><span class="build-icon bi-green" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Mobile</h3></div>
+          <p>Cross-platform apps with a native feel — finance tracking, service tools, and everyday utilities.</p>
+          <div class="meters">
+              <div class="meter"><div class="meter-top"><b>Flutter · Dart</b><span>strong · 84%</span></div><div class="meter-track" role="progressbar" aria-label="Flutter · Dart: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"><div class="meter-fill fill-green" style="--p:84%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>Android</b><span>comfortable · 72%</span></div><div class="meter-track" role="progressbar" aria-label="Android: comfortable" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><div class="meter-fill fill-green" style="--p:72%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>Mobile UI polish</b><span>strong · 82%</span></div><div class="meter-track" role="progressbar" aria-label="Mobile UI polish: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><div class="meter-fill fill-green" style="--p:82%"></div></div></div>
+          </div>
+          <div class="pills"><span class="pill">Flutter</span><span class="pill">Dart</span><span class="pill">Android</span><span class="pill">APK releases</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-head"><span class="build-icon bi-orange" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></span><h3>Desktop &amp; Linux tools</h3></div>
+          <p>GNOME Shell extensions and small Linux utilities that live where the work happens — Isle is the flagship.</p>
+          <div class="meters">
+              <div class="meter"><div class="meter-top"><b>GNOME Shell</b><span>strong · 86%</span></div><div class="meter-track" role="progressbar" aria-label="GNOME Shell: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86"><div class="meter-fill fill-orange" style="--p:86%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>JavaScript</b><span>strong · 84%</span></div><div class="meter-track" role="progressbar" aria-label="JavaScript: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"><div class="meter-fill fill-orange" style="--p:84%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>Linux tooling</b><span>daily driver · 88%</span></div><div class="meter-track" role="progressbar" aria-label="Linux tooling: daily driver" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88"><div class="meter-fill fill-orange" style="--p:88%"></div></div></div>
+          </div>
+          <div class="pills"><span class="pill">GNOME Shell</span><span class="pill">Linux</span><span class="pill">JavaScript</span><span class="pill">Desktop utilities</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-head"><span class="build-icon bi-blue" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg></span><h3>Web &amp; interfaces</h3></div>
+          <p>Clear hierarchy, useful feedback, and motion that makes a system easier to understand — on the web and in the browser toolbar.</p>
+          <div class="meters">
+              <div class="meter"><div class="meter-top"><b>HTML / CSS</b><span>strong · 86%</span></div><div class="meter-track" role="progressbar" aria-label="HTML / CSS: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86"><div class="meter-fill fill-blue" style="--p:86%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>Browser extensions</b><span>strong · 82%</span></div><div class="meter-track" role="progressbar" aria-label="Browser extensions: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><div class="meter-fill fill-blue" style="--p:82%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>TypeScript</b><span>growing · 68%</span></div><div class="meter-track" role="progressbar" aria-label="TypeScript: growing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><div class="meter-fill fill-blue" style="--p:68%"></div></div></div>
+          </div>
+          <div class="pills"><span class="pill">HTML / CSS</span><span class="pill">TypeScript</span><span class="pill">Browser extensions</span><span class="pill">UI polish</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-head"><span class="build-icon bi-green" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span><h3>Tools &amp; automation</h3></div>
+          <p>The glue: version control, scripts, and small automations that remove repetitive steps from a workflow.</p>
+          <div class="meters">
+              <div class="meter"><div class="meter-top"><b>Git · GitHub</b><span>daily driver · 90%</span></div><div class="meter-track" role="progressbar" aria-label="Git · GitHub: daily driver" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><div class="meter-fill fill-green" style="--p:90%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>Automation scripts</b><span>strong · 82%</span></div><div class="meter-track" role="progressbar" aria-label="Automation scripts: strong" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><div class="meter-fill fill-green" style="--p:82%"></div></div></div>
+              <div class="meter"><div class="meter-top"><b>Open-source releases</b><span>comfortable · 76%</span></div><div class="meter-track" role="progressbar" aria-label="Open-source releases: comfortable" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76"><div class="meter-fill fill-green" style="--p:76%"></div></div></div>
+          </div>
+          <div class="pills"><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Automation</span><span class="pill">Open source</span></div>
+        </div>
+      </div>
+
+      <div class="card topic-cloud">
+        <div class="card-body" style="padding:22px 26px">
+          <h3 style="margin:0 0 4px;font-size:16px">Topics I work in</h3>
+          <p class="section-sub" style="margin-bottom:14px">The tags that keep showing up across my repositories.</p>
+          <div class="pills">
+            <span class="pill">odoo</span><span class="pill">erp</span><span class="pill">python</span>
+            <span class="pill">gnome-shell</span><span class="pill">linux</span><span class="pill">flutter</span>
+            <span class="pill">dart</span><span class="pill">django</span><span class="pill">rest-api</span>
+            <span class="pill">browser-extension</span><span class="pill">desktop-utilities</span>
+            <span class="pill">workflow-automation</span><span class="pill">file-sharing</span>
+            <span class="pill">android</span><span class="pill">open-source</span><span class="pill">ui-polish</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exploring">
+        <h3>Currently exploring</h3>
+        <p>Where the curiosity is pointing right now — small experiments that tend to become the next public project.</p>
+        <div class="pills">
+          <span class="pill">GNOME desktop experiences</span>
+          <span class="pill">Odoo workflow automation</span>
+          <span class="pill">Flutter product polish</span>
+          <span class="pill">Local-first tools</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section class="panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience">
+      <h2 class="section-title" style="margin-top:2px"><span class="hash">##</span> Experience</h2>
+      <p class="section-sub">Two branches of the same history — professional office work on <span class="mono">main</span>, personal and open-source work on <span class="mono">side-projects</span>. Read it like a commit history.</p>
+
+      <div class="exp-toggle" id="expToggle" role="group" aria-label="Filter experience">
+        <button class="filter-btn" type="button" data-exp="all" aria-pressed="true">All work</button>
+        <button class="filter-btn" type="button" data-exp="professional" aria-pressed="false">Professional / Office</button>
+        <button class="filter-btn" type="button" data-exp="personal" aria-pressed="false">Personal / Open Source</button>
+      </div>
+
+      <div class="exp-group" data-exp-group="professional">
+        <div class="exp-group-head">
+          <h3>Professional / Office Work</h3>
+          <span class="branch-label"><span class="bdot" style="background:#0969da"></span>main</span>
+        </div>
+        <p class="exp-group-sub">The day job: Odoo development and the business systems around it.</p>
+        <div class="timeline">
+        <article class="commit">
+          <span class="commit-dot blue" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M11.5 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM8 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0Z"/></svg>
+          </span>
+          <div class="commit-head">
+            <h3>Odoo Developer</h3>
+            <span class="release-tag blue">professional</span>
+          </div>
+          <p class="commit-meta">branch: main · feat(erp): business systems &amp; workflow automation</p>
+          <ul>
+            <li>Build and customise <b>Odoo modules</b> around real business workflows — approvals, validations, and the rules people actually work by.</li>
+            <li>Turn operational problems into <b>maintainable systems</b> with clear interfaces, from data model to QWeb views.</li>
+            <li>Work across the stack when needed: <b>Python, PostgreSQL, XML/QWeb</b>, plus API and mobile companions.</li>
+          </ul>
+        </article>
+        <article class="commit">
+          <span class="commit-dot blue" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M11.5 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM8 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0Z"/></svg>
+          </span>
+          <div class="commit-head">
+            <h3>ERP &amp; office systems</h3>
+            <span class="release-tag blue">office work</span>
+          </div>
+          <p class="commit-meta">branch: main · feat(ops): keeping operations moving</p>
+          <ul>
+            <li>Design the steps work actually moves through — <b>where tasks get stuck</b>, what information people need, and what makes the next step clearer.</li>
+            <li>Service and operations workflows with <b>status tracking, scheduled checks, and reporting</b> people can trust.</li>
+            <li>Reduce repeated manual steps with <b>practical automation</b>, so the software handles the predictable parts.</li>
+          </ul>
+        </article>
+        </div>
+      </div>
+
+      <div class="exp-group" data-exp-group="personal">
+        <div class="exp-group-head">
+          <h3>Personal / Open-Source Work</h3>
+          <span class="branch-label"><span class="bdot" style="background:#2ea043"></span>side-projects</span>
+        </div>
+        <p class="exp-group-sub">After hours: public tools, personal products, and the education underneath.</p>
+        <div class="timeline">
+        <article class="commit">
+          <span class="commit-dot green" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M11.5 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM8 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0Z"/></svg>
+          </span>
+          <div class="commit-head">
+            <h3>Open-source builder</h3>
+            <span class="release-tag ">open source</span>
+          </div>
+          <p class="commit-meta">branch: side-projects · feat(oss): public tools on GitHub · since 2021</p>
+          <ul>
+            <li><b>Isle</b> — a GNOME Shell extension bringing ten everyday utilities to the Linux desktop.</li>
+            <li><b>FileBridge</b> — local-network folder sharing with per-device permissions and a proper file explorer.</li>
+            <li><b>32 public repositories</b> spanning Flutter apps, browser extensions, Django APIs, and desktop tools.</li>
+          </ul>
+        </article>
+        <article class="commit">
+          <span class="commit-dot green" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M11.5 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM8 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0Z"/></svg>
+          </span>
+          <div class="commit-head">
+            <h3>Personal products &amp; tools</h3>
+            <span class="release-tag ">personal products</span>
+          </div>
+          <p class="commit-meta">branch: side-projects · feat(apps): built because I wanted them to exist</p>
+          <ul>
+            <li><b>Smart-Wallet</b> — Flutter finance and wallet tracking, shipped as an APK with a web version.</li>
+            <li><b>NewsLive9</b> — nine Malayalam news channels live in one place.</li>
+            <li><b>My-Odoo-Apps</b> and <b>Elite-Biomedical-Service</b> — public showcases of Odoo modules and a service-management system with API and mobile companions.</li>
+            <li>Browser extensions and desktop utilities for <b>work tracking, focus, and everyday tasks</b>.</li>
+          </ul>
+        </article>
+        <article class="commit">
+          <span class="commit-dot purple" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M11.5 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM8 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1 5.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0Z"/></svg>
+          </span>
+          <div class="commit-head">
+            <h3>BSc Computer Science</h3>
+            <span class="release-tag purple">education</span>
+          </div>
+          <p class="commit-meta">chore(edu): foundations</p>
+          <ul>
+            <li>Computer science foundations behind the building — <b>data structures, systems, and software design</b>.</li>
+            <li>Based in <b>Kozhikode, Kerala</b>, building for businesses and the open-source community.</li>
+          </ul>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact">
+      <h2 class="section-title" style="margin-top:2px"><span class="hash">##</span> Contact</h2>
+      <p class="section-sub">Pick whichever channel you already use — they all reach the same person.</p>
+
+      <div class="contact-banner">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h3>Open to Odoo and product-building opportunities</h3>
+          <p>Available for interesting ERP problems, useful tools, or a product that needs building — based in Kozhikode, Kerala, happy to talk.</p>
+        </div>
+      </div>
+
+      <h3 class="section-title" style="margin-top:6px"><span class="hash">##</span> Reach me out</h3>
+      <p class="section-sub">The three best routes, depending on what you want to talk about.</p>
+      <div class="reach-grid">
+        <a class="reach-card" href="https://linkedin.com/in/sree-ram-ms" target="_blank" rel="noopener">
+          <p class="best-for">BEST FOR WORK</p>
+          <span class="social-ico brand-linkedin" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M3.94 8a2 2 0 1 1-4-.002A2 2 0 0 1 3.94 8ZM3.5 6.25a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-6.5a.25.25 0 0 0-.25-.25ZM11.06 6.5c-.44 0-.75.31-1 .67V6.5a.25.25 0 0 0-.25-.25h-1.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25V9.41c0-.636.286-1.016.92-1.016.625 0 .83.42.83 1.016V13a.25.25 0 0 0 .25.25h1.5a.25.25 0 0 0 .25-.25V9.5c0-1.878-1.012-3-2.75-3ZM3.44 1.75a1.69 1.69 0 1 0 0 3.38 1.69 1.69 0 0 0 0-3.38Z" transform="translate(1.2,1) scale(.88)"/></svg></span>
+          <h3>LinkedIn</h3>
+          <span class="handle">linkedin.com/in/sree-ram-ms</span>
+          <p>Roles, collaborations, and professional conversations about Odoo and product work. This is the fastest route for anything job-related.</p>
+          <span class="reach-cta">Connect on LinkedIn →</span>
+        </a>
+        <a class="reach-card" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noopener">
+          <p class="best-for">BEST FOR CODE</p>
+          <span class="social-ico " aria-hidden="true"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.21-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></span>
+          <h3>GitHub</h3>
+          <span class="handle">github.com/Sree-Ram-MS</span>
+          <p>All the public work — Isle, FileBridge, Odoo apps, and 32 repositories. Open an issue or just browse the code.</p>
+          <span class="reach-cta">See the code →</span>
+        </a>
+        <a class="reach-card" href="https://instagram.com/s_r_ms" target="_blank" rel="noopener">
+          <p class="best-for">BEST FOR CASUAL</p>
+          <span class="social-ico brand-instagram" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 1.75h7A2.75 2.75 0 0 1 14.25 4.5v7a2.75 2.75 0 0 1-2.75 2.75h-7A2.75 2.75 0 0 1 1.75 11.5v-7A2.75 2.75 0 0 1 4.5 1.75ZM3.25 4.5v7c0 .69.56 1.25 1.25 1.25h7c.69 0 1.25-.56 1.25-1.25v-7c0-.69-.56-1.25-1.25-1.25h-7C3.81 3.25 3.25 3.81 3.25 4.5Z"/><path d="M8 4.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Zm0-1.5a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5Z"/><circle cx="11.9" cy="4.1" r="1"/></svg></span>
+          <h3>Instagram</h3>
+          <span class="handle">@s_r_ms</span>
+          <p>The lighter side — builds in progress, desktop setups, and everyday Kerala life. DMs are open for a casual hello.</p>
+          <span class="reach-cta">Say hello →</span>
+        </a>
+      </div>
+
+      <h3 class="section-title" style="margin-top:6px"><span class="hash">##</span> Connect</h3>
+      <p class="section-sub">Everywhere else I keep a profile.</p>
+      <div class="social-grid">
+        <a class="social-card" href="https://github.com/Sree-Ram-MS" target="_blank" rel="noopener">
+          <span class="social-ico " aria-hidden="true"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.21-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.04-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></span>
+          <h3>GitHub</h3>
+          <span class="handle">github.com/Sree-Ram-MS</span>
+          <p>Public repositories, releases, and open-source work.</p>
+        </a>
+        <a class="social-card" href="https://linkedin.com/in/sree-ram-ms" target="_blank" rel="noopener">
+          <span class="social-ico brand-linkedin" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M3.94 8a2 2 0 1 1-4-.002A2 2 0 0 1 3.94 8ZM3.5 6.25a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-6.5a.25.25 0 0 0-.25-.25ZM11.06 6.5c-.44 0-.75.31-1 .67V6.5a.25.25 0 0 0-.25-.25h-1.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25V9.41c0-.636.286-1.016.92-1.016.625 0 .83.42.83 1.016V13a.25.25 0 0 0 .25.25h1.5a.25.25 0 0 0 .25-.25V9.5c0-1.878-1.012-3-2.75-3ZM3.44 1.75a1.69 1.69 0 1 0 0 3.38 1.69 1.69 0 0 0 0-3.38Z" transform="translate(1.2,1) scale(.88)"/></svg></span>
+          <h3>LinkedIn</h3>
+          <span class="handle">linkedin.com/in/sree-ram-ms</span>
+          <p>Professional profile — Odoo development and product building.</p>
+        </a>
+        <a class="social-card" href="https://instagram.com/s_r_ms" target="_blank" rel="noopener">
+          <span class="social-ico brand-instagram" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 1.75h7A2.75 2.75 0 0 1 14.25 4.5v7a2.75 2.75 0 0 1-2.75 2.75h-7A2.75 2.75 0 0 1 1.75 11.5v-7A2.75 2.75 0 0 1 4.5 1.75ZM3.25 4.5v7c0 .69.56 1.25 1.25 1.25h7c.69 0 1.25-.56 1.25-1.25v-7c0-.69-.56-1.25-1.25-1.25h-7C3.81 3.25 3.25 3.81 3.25 4.5Z"/><path d="M8 4.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Zm0-1.5a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5Z"/><circle cx="11.9" cy="4.1" r="1"/></svg></span>
+          <h3>Instagram</h3>
+          <span class="handle">instagram.com/s_r_ms</span>
+          <p>Builds in progress and the everyday side of things.</p>
+        </a>
+        <a class="social-card" href="https://facebook.com/profile.php?id=100010603961140" target="_blank" rel="noopener">
+          <span class="social-ico brand-facebook" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm2.2 5.1H8.9v1.6h1.5l-.2 1.7H8.9V15H6.6V8.4H5.2V6.7h1.4V5.4c0-1.5.8-2.4 2.5-2.4h1.3v1.7h-.9c-.5 0-.6.2-.6.7v.7Z" transform="scale(.92) translate(.7,.7)"/></svg></span>
+          <h3>Facebook</h3>
+          <span class="handle">facebook.com/profile.php?id=100010603961140</span>
+          <p>Find me on Facebook — same name, same person.</p>
+        </a>
+        <a class="social-card" href="https://pinterest.com/RamS6M5" target="_blank" rel="noopener">
+          <span class="social-ico brand-pinterest" aria-hidden="true"><span class="brand-letter" aria-hidden="true">P</span></span>
+          <h3>Pinterest</h3>
+          <span class="handle">pinterest.com/RamS6M5</span>
+          <p>Boards and visual inspiration I collect along the way.</p>
+        </a>
+      </div>
+    </section>
+
+    </main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Sree Ram MS</span>
+    <span class="mid">Built like a profile, made to be personal.</span>
+    <button type="button" id="toTop">Back to top ↑</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Project data (public repos only) ---------- */
+  var PROJECTS = [
+    {
+      name: "Isle",
+      repo: "Isle-Dynamic-Island-Extension",
+      desc: "A GNOME Shell extension bringing ten everyday utilities to the Linux desktop — music, focus sessions, clipboard, reminders, system details, and quick tools, all in one dynamic island.",
+      topics: ["gnome-shell","linux","desktop","utilities"],
+      lang: "JavaScript", langColor: "#f1e05a",
+      cats: ["desktop","web"],
+      visual: "isle",
+      screenshot: "" /* drop the real Isle screenshot path here, e.g. "assets/isle.png" */
+    },
+    {
+      name: "FileBridge",
+      repo: "File-Bridge",
+      desc: "Share folders on your local network with permission control and a proper file explorer. Approve each device, choose view / upload / full access, scan a QR code to connect — a friendlier replacement for python -m http.server.",
+      topics: ["file-sharing","lan","python","cross-platform"],
+      lang: "Python", langColor: "#3572A5",
+      cats: ["python","desktop","web"],
+      visual: "file",
+      screenshot: "" /* real screenshot path goes here */
+    },
+    {
+      name: "Smart-Wallet",
+      repo: "Smart-Wallet",
+      desc: "A personal finance and wallet tracking app built with Flutter — track balances and everyday spending, available as an APK with a web version too.",
+      topics: ["flutter","finance","wallet","android"],
+      lang: "Dart", langColor: "#00B4AB",
+      cats: ["flutter"],
+      visual: "wallet",
+      screenshot: "" /* real screenshot path goes here */
+    },
+    {
+      name: "My-Odoo-Apps",
+      repo: "My-Odoo-Apps",
+      desc: "Documentation and showcase of my Odoo apps and modules — what each one does, the workflow it solves, and how it fits into a business system.",
+      topics: ["odoo","erp","modules","documentation"],
+      lang: "HTML", langColor: "#e34c26",
+      cats: ["odoo","web"],
+      visual: "odoo",
+      screenshot: "" /* real screenshot path goes here */
+    },
+    {
+      name: "Elite-Biomedical-Service",
+      repo: "Elite-Biomedical-Service",
+      desc: "A biomedical service management project built on Odoo — service modules with an API layer, a mobile companion app, and WhatsApp integration components.",
+      topics: ["odoo","service-management","api","mobile"],
+      lang: "Python", langColor: "#3572A5",
+      cats: ["odoo","python"],
+      visual: "elite",
+      screenshot: "" /* real screenshot path goes here */
+    },
+    {
+      name: "NewsLive9",
+      repo: "NewsLive9",
+      desc: "Nine Malayalam news channels live in one place — switch between channels without hunting through apps and tabs.",
+      topics: ["news","malayalam","live-tv","web"],
+      lang: "HTML", langColor: "#e34c26",
+      cats: ["web"],
+      visual: "news",
+      screenshot: "" /* real screenshot path goes here */
+    }
+  ];
+
+  function visualHTML(kind){
+    if(kind === "isle"){
+      return '<div class="mock mock-isle" aria-hidden="true">' +
+        '<div class="isle-pill"><span class="eq"><i style="height:6px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:7px"></i></span>' +
+        '<span>Now playing</span><span style="margin-left:auto;color:var(--green);font-weight:700">25:00</span></div>' +
+        '<div class="isle-row"><span>Focus</span><span>Clipboard</span><span>Reminders</span><span>System</span></div></div>';
+    }
+    if(kind === "file"){
+      return '<div class="mock mock-file" aria-hidden="true"><div class="file-row">' +
+        '<div class="folders"><span class="folder"></span><span class="folder f2"></span><span class="folder f3"></span>' +
+        '<span class="folder f3"></span><span class="folder"></span><span class="folder f2"></span></div>' +
+        '<div class="qr"></div>' +
+        '<div class="perm-chips"><span>View &amp; download</span><span class="on">✓ Approved device</span><span>Full access</span></div>' +
+        '</div></div>';
+    }
+    if(kind === "wallet"){
+      return '<div class="mock mock-wallet" aria-hidden="true"><div class="phone">' +
+        '<div class="bal-lbl">TOTAL BALANCE</div><div class="bal">₹ 24,580</div>' +
+        '<div class="bars"><i class="dim" style="height:40%"></i><i style="height:65%"></i><i class="dim" style="height:50%"></i><i style="height:85%"></i><i style="height:100%"></i><i class="dim" style="height:60%"></i></div>' +
+        '</div></div>';
+    }
+    if(kind === "odoo"){
+      var tiles = [["S","#714B67"],["I","#017E84"],["A","#E46F78"],["H","#F06050"],["P","#2C7BE5"],["C","#00A09D"],["M","#8E44AD"],["D","#E67E22"]];
+      var html = '<div class="mock mock-odoo" aria-hidden="true"><div class="app-tiles">';
+      tiles.forEach(function(t){ html += '<span class="tile" style="background:'+t[1]+'">'+t[0]+'</span>'; });
+      return html + '</div></div>';
+    }
+    if(kind === "elite"){
+      return '<div class="mock mock-elite" aria-hidden="true"><div class="ticket">' +
+        '<div class="t-row"><b>Service ticket</b><span class="tag-open">OPEN</span>' +
+        '<svg class="pulse" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,8 22,8 30,2 38,14 46,8 100,8" fill="none" stroke="#bc4c00" stroke-width="1.6"/></svg></div>' +
+        '<div class="t-row">Equipment check · scheduled</div>' +
+        '<div class="t-row"><span class="tag-done">DONE</span> Preventive maintenance</div>' +
+        '</div></div>';
+    }
+    var chans = ["Asianet","Manorama","Mathrubhumi","MediaOne","Reporter","Kairali","24 News","News18","Janam"];
+    var n = '<div class="mock mock-news" aria-hidden="true"><div class="news-grid">';
+    chans.forEach(function(c){ n += '<span class="chan"><span class="live-dot"></span>'+c+'</span>'; });
+    return n + '</div></div>';
+  }
+
+  var repoIco = '<svg class="repo-ico" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>';
+
+  function cardHTML(p, featured){
+    var url = "https://github.com/Sree-Ram-MS/" + p.repo;
+    var pills = p.topics.map(function(t){ return '<span class="pill">'+t+'</span>'; }).join("");
+    /* Screenshot slot: 16:9 frame. When p.screenshot is set, the real image
+       fills it with object-fit:cover; until then a labelled placeholder preview shows. */
+    var visual = p.screenshot
+      ? '<img class="shot" src="'+p.screenshot+'" alt="Screenshot of '+p.name+'" loading="lazy">'
+      : visualHTML(p.visual) + '<span class="shot-badge">Placeholder preview · real screenshot coming</span>';
+    return '<article class="proj' + (featured ? ' featured' : '') + '">' +
+      '<div class="proj-visual" data-screenshot-slot="'+p.repo+'">' + visual + '</div>' +
+      '<div class="proj-body">' +
+        '<div class="proj-top">' + repoIco +
+          '<a class="proj-name" href="'+url+'" target="_blank" rel="noopener">'+p.name+'</a>' +
+          '<span class="badge-public">Public</span>' +
+          (featured ? '<span class="featured-tag">FEATURED</span>' : '') +
+        '</div>' +
+        '<p class="proj-desc">'+p.desc+'</p>' +
+        '<div class="pills">'+pills+'</div>' +
+        '<div class="proj-foot">' +
+          '<span class="lang"><span class="lang-dot" style="background:'+p.langColor+'"></span>'+p.lang+'</span>' +
+          '<a class="gh-link" href="'+url+'" target="_blank" rel="noopener">View on GitHub ↗</a>' +
+        '</div>' +
+      '</div></article>';
+  }
+
+  /* Overview shows ONE featured project (Isle); all six live in the Projects tab. */
+  document.getElementById("featuredProject").innerHTML = cardHTML(PROJECTS[0], true);
+
+  /* ---------- Projects search + filter ---------- */
+  var projectsGrid = document.getElementById("projectsGrid");
+  var searchInput = document.getElementById("projSearch");
+  var resultCount = document.getElementById("resultCount");
+  var noResults = document.getElementById("noResults");
+  var activeFilter = "all";
+
+  function renderProjects(){
+    var q = searchInput.value.trim().toLowerCase();
+    var list = PROJECTS.filter(function(p){
+      var inFilter = activeFilter === "all" || p.cats.indexOf(activeFilter) !== -1;
+      if(!inFilter) return false;
+      if(!q) return true;
+      var hay = (p.name + " " + p.repo + " " + p.desc + " " + p.lang + " " + p.topics.join(" ")).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    projectsGrid.innerHTML = list.map(cardHTML).join("");
+    noResults.classList.toggle("show", list.length === 0);
+    resultCount.innerHTML = "<b>" + list.length + "</b> of " + PROJECTS.length + " projects" +
+      (activeFilter !== "all" ? " · filtered by <b>" + activeFilter + "</b>" : "") +
+      (q ? " · matching “" + q + "”" : "");
+  }
+  searchInput.addEventListener("input", renderProjects);
+  document.getElementById("filterBtns").addEventListener("click", function(e){
+    var btn = e.target.closest(".filter-btn");
+    if(!btn) return;
+    activeFilter = btn.getAttribute("data-filter");
+    this.querySelectorAll(".filter-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderProjects();
+  });
+  renderProjects();
+
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var TAB_NAMES = tabs.map(function(t){ return t.getAttribute("data-tab"); });
+  function activate(name, focusSearch, pushHash){
+    if(TAB_NAMES.indexOf(name) === -1) name = "overview";
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-tab") === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll(".panel").forEach(function(p){
+      p.classList.toggle("active", p.id === "panel-" + name);
+    });
+    if(pushHash !== false){
+      try{ history.replaceState(null, "", "#" + name); }catch(e){}
+    }
+    if(focusSearch){
+      setTimeout(function(){ searchInput.focus(); }, 60);
+    }
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ activate(t.getAttribute("data-tab")); });
+    t.addEventListener("keydown", function(e){
+      var j = null;
+      if(e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      else if(e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      else if(e.key === "Home") j = 0;
+      else if(e.key === "End") j = tabs.length - 1;
+      if(j !== null){
+        e.preventDefault();
+        activate(tabs[j].getAttribute("data-tab"));
+        tabs[j].focus();
+      }
+    });
+  });
+  function tabFromHash(){
+    var h = (location.hash || "").replace("#", "");
+    return TAB_NAMES.indexOf(h) !== -1 ? h : null;
+  }
+  var initialTab = tabFromHash();
+  activate(initialTab || "overview", false, false);
+  window.addEventListener("hashchange", function(){
+    var h = tabFromHash();
+    if(h) activate(h, false, false);
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      activate(el.getAttribute("data-goto"));
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+  document.getElementById("jumpBtn").addEventListener("click", function(){
+    activate("projects", true);
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "/" && document.activeElement !== searchInput &&
+       !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+      e.preventDefault();
+      activate("projects", true);
+    }
+  });
+
+  /* ---------- Theme toggle ---------- */
+  var themeBtn = document.getElementById("themeBtn");
+  var ICON_MOON = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.1 1.4A6.5 6.5 0 1 0 14.6 9.9 5.2 5.2 0 0 1 6.1 1.4Z"/></svg>';
+  var ICON_SUN = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 4.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8ZM8 0a.8.8 0 0 1 .8.8v1.7a.8.8 0 1 1-1.6 0V.8A.8.8 0 0 1 8 0Zm5.66 2.34a.8.8 0 0 1 0 1.13l-1.2 1.2a.8.8 0 1 1-1.13-1.13l1.2-1.2a.8.8 0 0 1 1.13 0ZM16 8a.8.8 0 0 1-.8.8h-1.7a.8.8 0 1 1 0-1.6h1.7A.8.8 0 0 1 16 8Zm-2.34 5.66a.8.8 0 0 1-1.13 0l-1.2-1.2a.8.8 0 1 1 1.13-1.13l1.2 1.2a.8.8 0 0 1 0 1.13ZM8 16a.8.8 0 0 1-.8-.8v-1.7a.8.8 0 1 1 1.6 0v1.7A.8.8 0 0 1 8 16ZM2.34 13.66a.8.8 0 0 1 0-1.13l1.2-1.2a.8.8 0 1 1 1.13 1.13l-1.2 1.2a.8.8 0 0 1-1.13 0ZM0 8a.8.8 0 0 1 .8-.8h1.7a.8.8 0 1 1 0 1.6H.8A.8.8 0 0 1 0 8Zm2.34-5.66a.8.8 0 0 1 1.13 0l1.2 1.2a.8.8 0 1 1-1.13 1.13l-1.2-1.2a.8.8 0 0 1 0-1.13Z"/></svg>';
+  function setTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    /* Label names the mode you switch TO, so the current mode is never a guess. */
+    themeBtn.innerHTML = (t === "dark" ? ICON_SUN : ICON_MOON) +
+      '<span>' + (t === "dark" ? "Light" : "Dark") + '</span>';
+    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    document.documentElement.style.colorScheme = t;
+  }
+  /* Light is the default set before first paint; sync the toggle label to it. */
+  setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  themeBtn.addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    setTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  /* ---------- Rotating role line ---------- */
+  var roles = [
+    "// Odoo developer",
+    "// GNOME tinkerer",
+    "// Flutter builder",
+    "// automation lover",
+    "// curious by default"
+  ];
+  var roleEl = document.getElementById("roleText");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduceMotion){
+    roleEl.textContent = "// Odoo developer · GNOME tinkerer · Flutter builder";
+  } else {
+    var ri = 0;
+    setInterval(function(){
+      ri = (ri + 1) % roles.length;
+      roleEl.style.opacity = "0";
+      setTimeout(function(){
+        roleEl.textContent = roles[ri];
+        roleEl.style.transition = "opacity .25s";
+        roleEl.style.opacity = "1";
+      }, 220);
+    }, 2600);
+  }
+
+  /* ---------- Count-up stats ---------- */
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if(reduceMotion){ el.textContent = target; return; }
+    var start = null, dur = 1100;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+
+  /* ---------- Experience toggle (professional vs personal) ---------- */
+  var expToggle = document.getElementById("expToggle");
+  if(expToggle){
+    expToggle.addEventListener("click", function(e){
+      var btn = e.target.closest("[data-exp]");
+      if(!btn) return;
+      var mode = btn.getAttribute("data-exp");
+      expToggle.querySelectorAll("[data-exp]").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      document.querySelectorAll("[data-exp-group]").forEach(function(g){
+        g.hidden = !(mode === "all" || g.getAttribute("data-exp-group") === mode);
+      });
+    });
+  }
+
+  document.getElementById("toTop").addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+})();
+</script>
 </body>
 </html>
